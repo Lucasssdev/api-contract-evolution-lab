@@ -9,7 +9,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { OrdersService } from './orders.service';
 import { Order } from './entities/order.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -28,6 +28,8 @@ export class OrdersController {
   }
 
   @Get(':id')
+  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @ApiOperation({ summary: 'Busca um pedido pelo id' })
   @ApiResponse({ status: 200, type: Order })
   @ApiResponse({ status: 404, description: 'Pedido não encontrado' })
@@ -44,6 +46,7 @@ export class OrdersController {
   }
 
   @Put(':id')
+  @ApiParam({ name: 'id', schema: { type: 'integer' } })
   @ApiOperation({ summary: 'Atualiza um pedido' })
   @ApiResponse({ status: 200, type: Order })
   @ApiResponse({ status: 400, description: 'Corpo da requisição inválido' })
@@ -56,6 +59,8 @@ export class OrdersController {
   }
 
   @Delete(':id')
+  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @HttpCode(204)
   @ApiOperation({ summary: 'Remove um pedido' })
   @ApiResponse({ status: 204, description: 'Pedido removido' })

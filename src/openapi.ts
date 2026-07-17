@@ -1,6 +1,7 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { API_VERSION } from './api-version';
+import { StrictBodyValidationPipe } from './strict-body.pipe';
 
 /**
  * Configuração compartilhada entre o servidor (main.ts) e o gerador de
@@ -12,7 +13,7 @@ export function configureApp(app: INestApplication): void {
   // whitelist remove campos não declarados; transform converte tipos
   // primitivos (ex.: ":id" da URL em número).
   app.useGlobalPipes(
-    new ValidationPipe({ whitelist: true, transform: true }),
+    new StrictBodyValidationPipe({ whitelist: true, transform: true }),
   );
 }
 

@@ -1,0 +1,90 @@
+{
+  "operation": "GET /products/{id}",
+  "method": "GET",
+  "path_template": "/products/{id}",
+  "fingerprint": "b9a9676f",
+  "case_id": "NQ0CIV",
+  "code_sample": "curl -X GET http://localhost:3001/products/81",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3001/products/81",
+      "url_template": "http://localhost:3001/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "NQ0CIV"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "48",
+          "etag": "W/\"30-yb0Trfx07Fy0aeaKJcIAWjC85YE\"",
+          "date": "Fri, 17 Jul 2026 15:20:47 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":81,\"name\":null,\"price\":0,\"stock\":11700281}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\nnull is not of type \"string\"\n\nValidated against the response schema for status code 200.\n\nSchema at /properties/name:\n\n    {\n        \"type\": \"string\",\n        \"example\": \"Teclado mec\\u00e2nico\",\n        \"description\": \"Nome do produto\"\n    }\n\nValue:\n\n    null"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.002537399996072054,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "id",
+            "resource_name": "Product",
+            "resource_field": "id",
+            "source_operation": "PUT /orders/{id}",
+            "source_status": 200
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": 81
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null
+    }
+  ]
+}

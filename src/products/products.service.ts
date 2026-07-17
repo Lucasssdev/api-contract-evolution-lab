@@ -36,7 +36,14 @@ export class ProductsService {
 
   update(id: number, dto: UpdateProductDto): Product {
     const product = this.findOne(id);
-    Object.assign(product, dto);
+    // Copia apenas chaves definidas: Object.assign puro copiaria chaves
+    // undefined do DTO e removeria campos do recurso na serialização.
+    Object.assign(
+      product,
+      Object.fromEntries(
+        Object.entries(dto).filter(([, value]) => value !== undefined),
+      ),
+    );
     return product;
   }
 

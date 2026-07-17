@@ -31,7 +31,14 @@ export class OrdersService {
 
   update(id: number, dto: UpdateOrderDto): Order {
     const order = this.findOne(id);
-    Object.assign(order, dto);
+    // Copia apenas chaves definidas: Object.assign puro copiaria chaves
+    // undefined do DTO e removeria campos do recurso na serialização.
+    Object.assign(
+      order,
+      Object.fromEntries(
+        Object.entries(dto).filter(([, value]) => value !== undefined),
+      ),
+    );
     return order;
   }
 

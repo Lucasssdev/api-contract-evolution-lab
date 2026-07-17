@@ -1,0 +1,195 @@
+{
+  "operation": "PUT /products/{id}",
+  "method": "PUT",
+  "path_template": "/products/{id}",
+  "fingerprint": "6c2e43b3",
+  "case_id": "hrjCfr",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"name\": \"f\\u00f1\\ud87d\\udc84\\u00a1E\\ud879\\udcd2\", \"price\": 1.7976931348623157e+308, \"stock\": 1.5934812972772176e+308, \"\": [true]}' http://localhost:3001/products\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"name\": null, \"stock\": null, \"NUL\": {}}' http://localhost:3001/products/99",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3001/products",
+      "url_template": "http://localhost:3001/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "8KmCmX",
+        "Content-Type": "application/json",
+        "Content-Length": "130"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "97",
+          "etag": "W/\"61-7Kj+pxVaL6kUqJxXnyRuDVGG9Sw\"",
+          "date": "Fri, 17 Jul 2026 15:20:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":99,\"name\":\"f\u00f1\ud87d\udc84\u00a1E\ud879\udcd2\",\"price\":1.7976931348623157e+308,\"stock\":1.5934812972772176e+308}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.002404799990472384,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "name": "f\u00f1\ud87d\udc84\u00a1E\ud879\udcd2",
+          "price": 1.7976931348623157e+308,
+          "stock": 1.5934812972772176e+308,
+          "": [
+            true
+          ]
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3001/products/99",
+      "url_template": "http://localhost:3001/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "hrjCfr",
+        "Content-Type": "application/json",
+        "Content-Length": "40"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "66",
+          "etag": "W/\"42-ChL4cBkzvlMsiVrm28xMhI6pvGk\"",
+          "date": "Fri, 17 Jul 2026 15:20:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":99,\"name\":null,\"price\":1.7976931348623157e+308,\"stock\":null}"
+      },
+      "link": {
+        "operationId": "POST /products -> [201] PutProduct -> PUT /products/{id}",
+        "parameters": {
+          "path.id": "$response.body#/id"
+        }
+      },
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\nnull is not of type \"number\"\n\nValidated against the response schema for status code 200.\n\nSchema at /properties/stock:\n\n    {\n        \"type\": \"number\",\n        \"example\": 25,\n        \"description\": \"Quantidade em estoque\"\n    }\n\nValue:\n\n    null"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.007107799989171326,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "- violates `type` at /properties/stock (was number, became null)\n- violates `type` at /properties/name (was string, became null)",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "stock"
+                ],
+                "schema_pointer": "/properties/stock",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "stock",
+                "original_value": "number",
+                "new_value": "null"
+              },
+              {
+                "path": [
+                  "name"
+                ],
+                "schema_pointer": "/properties/name",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "name",
+                "original_value": "string",
+                "new_value": "null"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": 99
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "name": null,
+          "stock": null,
+          "NUL": {}
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0
+    }
+  ]
+}

@@ -7,12 +7,12 @@ export class CreateProductDto {
   @IsString()
   name: string;
 
-  @ApiProperty({ example: 199.9 })
+  @ApiProperty({ example: 199.9, minimum: 0 })
   @IsNumber()
   @Min(0)
   price: number;
 
-  @ApiProperty({ example: 25 })
+  @ApiProperty({ example: 25, minimum: 0 })
   @IsNumber()
   @Min(0)
   stock: number;

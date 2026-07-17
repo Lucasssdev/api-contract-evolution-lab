@@ -1,0 +1,104 @@
+{
+  "operation": "PUT /orders/{id}",
+  "method": "PUT",
+  "path_template": "/orders/{id}",
+  "fingerprint": "26606b06",
+  "case_id": "y15r13",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"productId\": 8}' http://localhost:3001/orders/6",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3001/orders/6",
+      "url_template": "http://localhost:3001/orders/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "y15r13",
+        "Content-Type": "application/json",
+        "Content-Length": "16"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "35",
+          "etag": "W/\"23-sHVX3me6LppO5WHKQrPsFNK2EVA\"",
+          "date": "Fri, 17 Jul 2026 15:10:40 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":6,\"productId\":8,\"quantity\":2}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"status\" is a required property\n\nValidated against the response schema for status code 200.\n\nSchema:\n\n    {\n        \"required\": [\n            \"id\",\n            \"productId\",\n            \"quantity\",\n            \"status\"\n        ],\n        \"type\": \"object\",\n        \"properties\": {\n            \"id\": {\n                \"type\": \"number\",\n                \"example\": 1,\n                \"description\": \"Identificador \\u00fanico do pedido\"\n            },\n            \"productId\": {\n                \"type\": \"number\",\n                \"example\": 1,\n                \"description\": \"Id do produto associado\"\n            },\n        // Output truncated...\n    }\n\nValue:\n\n    {\n        \"id\": 6,\n        \"productId\": 8,\n        \"quantity\": 2\n    }"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004358899997896515,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "id",
+            "resource_name": "Order",
+            "resource_field": "id",
+            "source_operation": "POST /orders",
+            "source_status": 201
+          },
+          {
+            "location": "body",
+            "parameter_name": "productId",
+            "resource_name": "Product",
+            "resource_field": "id",
+            "source_operation": "POST /products",
+            "source_status": 201
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders/{id}",
+      "path_parameters": {
+        "id": 6
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "productId": 8
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}

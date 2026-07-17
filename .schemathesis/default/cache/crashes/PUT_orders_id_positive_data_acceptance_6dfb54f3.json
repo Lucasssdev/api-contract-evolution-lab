@@ -1,0 +1,166 @@
+{
+  "operation": "PUT /orders/{id}",
+  "method": "PUT",
+  "path_template": "/orders/{id}",
+  "fingerprint": "6dfb54f3",
+  "case_id": "gxSSHJ",
+  "code_sample": "curl -X GET -H 'Content-Type: application/json' http://localhost:3001/orders\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"status\": \"pending\", \"quantity\": 2.2471631217532326e-273}' http://localhost:3001/orders/1.162401909520953e-167",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3001/orders",
+      "url_template": "http://localhost:3001/orders",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "arJW0J"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "111",
+          "etag": "W/\"6f-TdFyQlrPvpudEYJ4q6SH2wjfX54\"",
+          "date": "Fri, 17 Jul 2026 15:10:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "[{\"id\":2,\"productId\":3,\"quantity\":1,\"status\":\"shipped\"},{\"id\":4,\"productId\":1,\"quantity\":2,\"status\":\"shipped\"}]"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00011890000314451754,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3001/orders/1.162401909520953e-167",
+      "url_template": "http://localhost:3001/orders/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "gxSSHJ",
+        "Content-Type": "application/json",
+        "Content-Length": "58"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "87",
+          "etag": "W/\"57-N7DdMNCh5uHsi1VAnScX0DVr+fY\"",
+          "date": "Fri, 17 Jul 2026 15:10:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"message\":[\"quantity must not be less than 1\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+      },
+      "link": {
+        "operationId": "GET /orders -> [200] PutOrder -> PUT /orders/{id}",
+        "parameters": {
+          "path.id": "$response.body#/*/id"
+        }
+      },
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "API rejected schema-compliant request\n\nValid data should have been accepted\nExpected: 2xx, 401, 403, 404, 409, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004015800004708581,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "status"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "status",
+            "value": "pending",
+            "source_operation": "POST /orders"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders/{id}",
+      "path_parameters": {
+        "id": 1.162401909520953e-167
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "status": "pending",
+          "quantity": 2.2471631217532326e-273
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0
+    }
+  ]
+}

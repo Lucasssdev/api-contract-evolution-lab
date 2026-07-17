@@ -9,7 +9,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ProductsService } from './products.service';
 import { Product } from './entities/product.entity';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -28,6 +28,8 @@ export class ProductsController {
   }
 
   @Get(':id')
+  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @ApiOperation({ summary: 'Busca um produto pelo id' })
   @ApiResponse({ status: 200, type: Product })
   @ApiResponse({ status: 404, description: 'Produto não encontrado' })
@@ -44,6 +46,7 @@ export class ProductsController {
   }
 
   @Put(':id')
+  @ApiParam({ name: 'id', schema: { type: 'integer' } })
   @ApiOperation({ summary: 'Atualiza um produto' })
   @ApiResponse({ status: 200, type: Product })
   @ApiResponse({ status: 400, description: 'Corpo da requisição inválido' })
@@ -56,6 +59,8 @@ export class ProductsController {
   }
 
   @Delete(':id')
+  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @HttpCode(204)
   @ApiOperation({ summary: 'Remove um produto' })
   @ApiResponse({ status: 204, description: 'Produto removido' })

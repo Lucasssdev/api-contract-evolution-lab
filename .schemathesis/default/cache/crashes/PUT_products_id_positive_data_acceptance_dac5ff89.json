@@ -1,0 +1,99 @@
+{
+  "operation": "PUT /products/{id}",
+  "method": "PUT",
+  "path_template": "/products/{id}",
+  "fingerprint": "dac5ff89",
+  "case_id": "8NzqcR",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"\\u00c5\\u008f\\u001e\\udabe\\ude3d\\u00bb\\udbd4\\udfbb\\ud811\\udfc8\\u00f2\\udbe2\\udc05\\u00a3\\u0099\\u00fa8\\u00d5=t\\u0003\\u00c2@a\\r\\u00f1\": true, \"\": [], \"name\": \"\\u0098\\u00fa\\u008c\\u00c2\", \"price\": -3.70918129911911e+47}' http://localhost:3001/products/2",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3001/products/2",
+      "url_template": "http://localhost:3001/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "8NzqcR",
+        "Content-Type": "application/json",
+        "Content-Length": "213"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "84",
+          "etag": "W/\"54-+4a8A93NpSZz9h76PBAbXo5fBjM\"",
+          "date": "Fri, 17 Jul 2026 15:10:48 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"message\":[\"price must not be less than 0\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "API rejected schema-compliant request\n\nValid data should have been accepted\nExpected: 2xx, 401, 403, 404, 409, 5xx\nHint: The request body contains 2 additional properties not defined in the schema (``, `\u00c5\u008f\u001e\udabe\ude3d\u00bb\udbd4\udfbb\ud811\udfc8\u00f2\udbe2\udc05\u00a3\u0099\u00fa8\u00d5=t\u0003\u00c2@a\r\u00f1`). The server likely rejects unexpected fields. Add `additionalProperties: false` to your schema to prevent this."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0075053000036859885,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "id",
+            "resource_name": "Product",
+            "resource_field": "id",
+            "source_operation": "GET /products",
+            "source_status": 200
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": 2
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00c5\u008f\u001e\udabe\ude3d\u00bb\udbd4\udfbb\ud811\udfc8\u00f2\udbe2\udc05\u00a3\u0099\u00fa8\u00d5=t\u0003\u00c2@a\r\u00f1": true,
+          "": [],
+          "name": "\u0098\u00fa\u008c\u00c2",
+          "price": -3.70918129911911e+47
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}
