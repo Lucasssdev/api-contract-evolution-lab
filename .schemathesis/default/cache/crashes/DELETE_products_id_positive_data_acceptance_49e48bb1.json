@@ -1,0 +1,222 @@
+{
+  "operation": "DELETE /products/{id}",
+  "method": "DELETE",
+  "path_template": "/products/{id}",
+  "fingerprint": "49e48bb1",
+  "case_id": "KAWbRf",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '[{\"productId\": -8141905609141119155699712, \"quantity\": 5.520295392480485e+58, \"\\t\\udb2b\\udc23\\u0086!i>\\u0095\\ud803\\udf43c\": [{\"2\\u00a6\": null}, [null, null], []], \"\\u0013\\ud9d8\\udd60\": {}}, {\"productId\": 577233, \"quantity\": 1.6616451562355025e+308, \"\\u0091\\u00a1\\u00b7*\\u00f0r\\u00ac\": [\"\", [1.5687752146765892e+16, \"\\u000f_u\\u00a1\\u0081\\u0095\", null], \"\\\"\\u00aa\\u000b\\u008e\\u00be\\u00f5\\\"+\"], \"\\u0004\\u00fb\\u00bf\": [null, \"9(\\u008d\", null], \"3>\\u00c1\\u0012\\ud9b0\\udd62\\u0010]V\\u0018)\\u0000u\\u009a\\u0012\\u00cc\\u0015Q\\u00fd\\u00e1\\ud986\\udd01\\u0082\\ud96f\\udfad\\u00e8\\u0019(\\u00ef\\ud991\\udc02\\u000b\\b\\u00f0J\\u0083\\u008f\\u0016\": [[[]], {\"\\udb96\\udc8c\\u00bd\\u00c3\": [{\"\\ud993\\udd44\\u008c\": \"\\u00c3\\u00b1E\", \"l\": null, \"\\u0006j\\uda9c\\uddbb-\\ud87c\\ude5bj\\udacd\\udcdc\\u0000\\u00c9\\ud993\\udd0a\\u00e3\\ud87d\\udccc~\\u0000\\u00aa\": true}], \"\": [], \"\\u00fa\": {\"7\\ud8e4\\udc98\\udb17\\udd09\": [], \"7\\ud899\\udf17\": [false], \"\\u00e5\\u00e4\\ud894\\udca7\\udb3c\\uddc3\\u00f1\": -52109}}, [[false, null], false, {\"iS\\u009a\\u0098\": \"\\uda1a\\udc87A\", \"\\u00ef\\u01f4\\u0083<\\u00a4'\"'\"'\\u00e9]\": null}]], \"CO\\u00dd\\u0081\\u00f4\": [{}], \"\": null}]' http://localhost:3003/orders/bulk\ncurl -X DELETE http://localhost:3003/products/-8.141905609141119e+24",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3003/orders/bulk",
+      "url_template": "http://localhost:3003/orders/bulk",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "0qvM0z",
+        "Content-Type": "application/json",
+        "Content-Length": "1102"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "731",
+          "etag": "W/\"2db-ZSX+7IWkpAjdt8kxMqMbR/FbuHQ\"",
+          "date": "Fri, 17 Jul 2026 15:56:27 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "[{\"id\":470,\"productId\":-8.141905609141119e+24,\"quantity\":5.520295392480485e+58,\"\\t\udb2b\udc23\u0086!i>\u0095\ud803\udf43c\":[{\"2\u00a6\":null},[null,null],[]],\"\\u0013\ud9d8\udd60\":{},\"status\":\"pending\"},{\"id\":471,\"productId\":577233,\"quantity\":1.6616451562355025e+308,\"\u0091\u00a1\u00b7*\u00f0r\u00ac\":[\"\",[15687752146765892,\"\\u000f_u\u00a1\u0081\u0095\",null],\"\\\"\u00aa\\u000b\u008e\u00be\u00f5\\\"+\"],\"\\u0004\u00fb\u00bf\":[null,\"9(\u008d\",null],\"3>\u00c1\\u0012\ud9b0\udd62\\u0010]V\\u0018)\\u0000u\u009a\\u0012\u00cc\\u0015Q\u00fd\u00e1\ud986\udd01\u0082\ud96f\udfad\u00e8\\u0019(\u00ef\ud991\udc02\\u000b\\b\u00f0J\u0083\u008f\\u0016\":[[[]],{\"\udb96\udc8c\u00bd\u00c3\":[{\"\ud993\udd44\u008c\":\"\u00c3\u00b1E\",\"l\":null,\"\\u0006j\uda9c\uddbb-\ud87c\ude5bj\udacd\udcdc\\u0000\u00c9\ud993\udd0a\u00e3\ud87d\udccc~\\u0000\u00aa\":true}],\"\":[],\"\u00fa\":{\"7\ud8e4\udc98\udb17\udd09\":[],\"7\ud899\udf17\":[false],\"\u00e5\u00e4\ud894\udca7\udb3c\uddc3\u00f1\":-52109}},[[false,null],false,{\"iS\u009a\u0098\":\"\uda1a\udc87A\",\"\u00ef\u01f4\u0083<\u00a4'\u00e9]\":null}]],\"CO\u00dd\u0081\u00f4\":[{}],\"\":null,\"status\":\"pending\"}]"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.013042199992923997,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders/bulk",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": [
+          {
+            "productId": -8141905609141119155699712,
+            "quantity": 5.520295392480485e+58,
+            "\t\udb2b\udc23\u0086!i>\u0095\ud803\udf43c": [
+              {
+                "2\u00a6": null
+              },
+              [
+                null,
+                null
+              ],
+              []
+            ],
+            "\u0013\ud9d8\udd60": {}
+          },
+          {
+            "productId": 577233,
+            "quantity": 1.6616451562355025e+308,
+            "\u0091\u00a1\u00b7*\u00f0r\u00ac": [
+              "",
+              [
+                1.5687752146765892e+16,
+                "\u000f_u\u00a1\u0081\u0095",
+                null
+              ],
+              "\"\u00aa\u000b\u008e\u00be\u00f5\"+"
+            ],
+            "\u0004\u00fb\u00bf": [
+              null,
+              "9(\u008d",
+              null
+            ],
+            "3>\u00c1\u0012\ud9b0\udd62\u0010]V\u0018)\u0000u\u009a\u0012\u00cc\u0015Q\u00fd\u00e1\ud986\udd01\u0082\ud96f\udfad\u00e8\u0019(\u00ef\ud991\udc02\u000b\b\u00f0J\u0083\u008f\u0016": [
+              [
+                []
+              ],
+              {
+                "\udb96\udc8c\u00bd\u00c3": [
+                  {
+                    "\ud993\udd44\u008c": "\u00c3\u00b1E",
+                    "l": null,
+                    "\u0006j\uda9c\uddbb-\ud87c\ude5bj\udacd\udcdc\u0000\u00c9\ud993\udd0a\u00e3\ud87d\udccc~\u0000\u00aa": true
+                  }
+                ],
+                "": [],
+                "\u00fa": {
+                  "7\ud8e4\udc98\udb17\udd09": [],
+                  "7\ud899\udf17": [
+                    false
+                  ],
+                  "\u00e5\u00e4\ud894\udca7\udb3c\uddc3\u00f1": -52109
+                }
+              },
+              [
+                [
+                  false,
+                  null
+                ],
+                false,
+                {
+                  "iS\u009a\u0098": "\uda1a\udc87A",
+                  "\u00ef\u01f4\u0083<\u00a4'\u00e9]": null
+                }
+              ]
+            ],
+            "CO\u00dd\u0081\u00f4": [
+              {}
+            ],
+            "": null
+          }
+        ]
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3003/products/-8.141905609141119e+24",
+      "url_template": "http://localhost:3003/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "KAWbRf",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "99",
+          "etag": "W/\"63-fbYqGzam3W3FhpKYGVugOXQk+/M\"",
+          "date": "Fri, 17 Jul 2026 15:56:27 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"message\":\"Validation failed (numeric string is expected)\",\"error\":\"Bad Request\",\"statusCode\":400}"
+      },
+      "link": {
+        "operationId": "POST /orders/bulk -> [201] DeleteProduct -> DELETE /products/{id}",
+        "parameters": {
+          "path.id": "$response.body#/*/productId"
+        }
+      },
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "API rejected schema-compliant request\n\nValid data should have been accepted\nExpected: 2xx, 401, 403, 404, 409, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0012952999968547374,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": -8.141905609141119e+24
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0
+    }
+  ]
+}
