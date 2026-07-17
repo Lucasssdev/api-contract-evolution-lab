@@ -10,14 +10,19 @@ import { UpdateProductDto } from './dto/update-product.dto';
 @Injectable()
 export class ProductsService {
   private products: Product[] = [
-    { id: 1, name: 'Teclado mecânico', price: 199.9, stock: 25 },
-    { id: 2, name: 'Mouse sem fio', price: 89.5, stock: 40 },
-    { id: 3, name: 'Monitor 24 polegadas', price: 749.0, stock: 10 },
+    { id: 1, name: 'Teclado mecânico', price: 199.9, stock: 25, category: 'perifericos' },
+    { id: 2, name: 'Mouse sem fio', price: 89.5, stock: 40, category: 'perifericos' },
+    { id: 3, name: 'Monitor 24 polegadas', price: 749.0, stock: 10, category: 'monitores' },
   ];
   private nextId = 4;
 
-  findAll(): Product[] {
-    return this.products;
+  // v2 (mudança COMPATÍVEL): filtro opcional por categoria — sem o
+  // parâmetro, o comportamento anterior é preservado.
+  findAll(category?: string): Product[] {
+    if (category === undefined) {
+      return this.products;
+    }
+    return this.products.filter((p) => p.category === category);
   }
 
   findOne(id: number): Product {

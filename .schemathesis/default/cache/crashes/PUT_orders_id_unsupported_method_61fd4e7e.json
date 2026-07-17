@@ -3,19 +3,19 @@
   "method": "TRACE",
   "path_template": "/orders/{id}",
   "fingerprint": "61fd4e7e",
-  "case_id": "N1nkrI",
-  "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"productId\": 1, \"quantity\": 2, \"status\": \"shipped\"}' http://localhost:3001/orders/3",
+  "case_id": "dgDgti",
+  "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"productId\": 1, \"quantity\": 2, \"status\": \"shipped\"}' http://localhost:3002/orders/4",
   "sequence": [
     {
       "method": "TRACE",
-      "url": "http://localhost:3001/orders/3",
-      "url_template": "http://localhost:3001/orders/{id}",
+      "url": "http://localhost:3002/orders/4",
+      "url_template": "http://localhost:3002/orders/{id}",
       "headers": {
         "User-Agent": "schemathesis/4.23.0",
         "Accept-Encoding": "gzip, deflate",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "N1nkrI",
+        "X-Schemathesis-TestCaseId": "dgDgti",
         "Content-Type": "application/json",
         "Content-Length": "52"
       },
@@ -25,12 +25,12 @@
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
           "content-length": "73",
-          "etag": "W/\"49-iXy7o6QClc/AaYN/UjWWR3096Ns\"",
-          "date": "Fri, 17 Jul 2026 15:24:23 GMT",
+          "etag": "W/\"49-xiRS1qijX/MYw606tx13YgKVbiI\"",
+          "date": "Fri, 17 Jul 2026 15:34:17 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"message\":\"Cannot TRACE /orders/3\",\"error\":\"Not Found\",\"statusCode\":404}"
+        "body": "{\"message\":\"Cannot TRACE /orders/4\",\"error\":\"Not Found\",\"statusCode\":404}"
       },
       "link": null,
       "checks": [
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 7.499998901039362e-06,
+          "time": 7.599999662488699e-06,
           "mode": "negative"
         },
         "components": {
@@ -84,13 +84,13 @@
         "constants_draws": [],
         "raw_containers": {
           "PATH": {
-            "id": 3
+            "id": 4
           }
         }
       },
       "path": "/orders/{id}",
       "path_parameters": {
-        "id": "3"
+        "id": "4"
       },
       "query": {},
       "case_headers": {},

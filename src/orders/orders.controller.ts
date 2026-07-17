@@ -5,11 +5,18 @@ import {
   Get,
   HttpCode,
   Param,
+  ParseArrayPipe,
   ParseIntPipe,
   Post,
   Put,
 } from '@nestjs/common';
-import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { OrdersService } from './orders.service';
 import { Order } from './entities/order.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -43,6 +50,19 @@ export class OrdersController {
   @ApiResponse({ status: 400, description: 'Corpo da requisição inválido' })
   create(@Body() dto: CreateOrderDto): Order {
     return this.ordersService.create(dto);
+  }
+
+  // v2 (mudança COMPATÍVEL): novo endpoint de criação em lote.
+  @Post('bulk')
+  @ApiOperation({ summary: 'Cria vários pedidos em uma única chamada' })
+  @ApiBody({ type: CreateOrderDto, isArray: true })
+  @ApiResponse({ status: 201, type: Order, isArray: true })
+  @ApiResponse({ status: 400, description: 'Corpo da requisição inválido' })
+  createBulk(
+    @Body(new ParseArrayPipe({ items: CreateOrderDto }))
+    dtos: CreateOrderDto[],
+  ): Order[] {
+    return this.ordersService.createBulk(dtos);
   }
 
   @Put(':id')

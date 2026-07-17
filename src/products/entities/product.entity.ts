@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /** Modelo de resposta de Product — define o schema no contrato OpenAPI. */
 export class Product {
@@ -13,4 +13,17 @@ export class Product {
 
   @ApiProperty({ example: 25, description: 'Quantidade em estoque' })
   stock: number;
+
+  // v2 (mudança COMPATÍVEL): campos opcionais adicionados à resposta.
+  @ApiPropertyOptional({
+    example: 'Teclado com switches azuis',
+    description: 'Descrição livre do produto',
+  })
+  description?: string;
+
+  @ApiPropertyOptional({
+    example: 'perifericos',
+    description: 'Categoria do produto',
+  })
+  category?: string;
 }

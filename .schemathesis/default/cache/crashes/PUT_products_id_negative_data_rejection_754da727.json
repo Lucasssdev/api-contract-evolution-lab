@@ -3,46 +3,46 @@
   "method": "PUT",
   "path_template": "/products/{id}",
   "fingerprint": "754da727",
-  "case_id": "hjWXd4",
-  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"name\": null, \"l\\udb25\\udd49g\": {\"\": {\"6\\u00d6\\ud88f\\udddf\": -672, \"\\ud9f6\\udd31\\u00cd\\u00a9\\udb8f\\uddfc\": true, \"\\u0016\\u00a4-\\u00d0\\u00bf\\t\\u00ce>f\": []}}, \"price\": 0.0}' http://localhost:3001/products/81",
+  "case_id": "z9I887",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"category\": null, \"description\": null, \"\\u00de[F\": {}, \"\\udacf\\ude27\\u0094\\u00a9\": {\"\\ud9ba\\udda6\\u00d8\\u009e\\u008b\\udb11\\udd89a5\\u00e5T\\udbaa\\udf17\\u0005\": [], \"#g\": [{\"\\ud84c\\udd24\\u00e0E`F\\u00ae\": null, \"\\u0095c<\": false, \"\": -7.412436713059505e+271}], \"\\u0627\\u0644\\u0643\\u0644 \\u0641\\u064a \\u0627\\u0644\\u0645\\u062c\\u0645\\u0648 \\u0639\\u0629\": {\"\\ud98e\\udc40\\ud859\\ude95\\u00f3\": 8134, \"\": {\"\\ud927\\udd4d\": true}, \"t\": [\"\\u00ed\\u00cc}\\ud950\\udf2d\"]}}, \"\\u009d\\ud8a0\\udf0f\\u00d3\\n\\u00ddi\\u008b\": [{\"\\u00f9B/K\\uda9c\\udf0e\\ud976\\uddfe\\uda48\\udd93\\u00f3\\uda2f\\udd25\\r\\udb09\\udd19\\u00f0\\u007f\": [null, null, \"\\ua3aa\"]}, {}, [{}, \"8\\u0004\\u008f\"]], \"\\u00dd\\u00ea@5\\udacd\\udf75\\u00c6\\u00c0\\u00d9\\u00b1\\u00fa\\udb5b\\ude5e\": [[]], \"V\\uda7c\\udf93\": {\"$\\ud8de\\udd5aY,w\\u00c6\\u00f3\\u00fd\\uda10\\udcd0OX\\ud8e8\\udfc5\": null, \"t\\u0097\\u0092\\u00b0\\u0080\\ud840\\uddc9NX\\u00e4-\\u00b9Q\\u00a3\\u00f5\\u00faa\\uda94\\udfea\\u00a6\": \"\", \"<\": false}, \"\": {\"IRI_reference\": {\"\\u008e\\u00ff\\t\\u00b4\": true, \"\": 185, \"\\u0018\\u00bf\\u00bd9k\": \"\\u00f3\\u00a9\\u00a4u\\u007f9\\u00c4Y\\u0088b\\u0011\\u00f2\\u00a7\\u0010\\u00f8\"}, \"\\u001d\\ud951\\uddf9\\u007f5\\u0097\\u00d7\\u000f\\n#\": {\"8\\u00f4\\u00c0\\u00a5AD\": 1.1125369292536007e-308, \"+\\u00adS\\u00d5\\u000b\\ud96a\\uded4\\ud9d8\\udd1a\\uc773s\\ud99e\\udeff\": null, \"\\u0094\\u00d4\\ud80b\\udff53\\udab4\\udc9f\\u00cb\\u0090\\u00c6\\u0083\\u0085\\u00e7\\u00cf\\udadb\\udf01i\\u0098\\u009b\\ud998\\udf9a\\u0081\\u6641\\uda6e\\udc92\\u00c6\\u00c8\\udbb1\\udcdc\\u007f\\u0337\": \"\"}, \"\\ud82f\\udf94\\u00d8\\u008f\\ud809\\udfa9\": []}}' http://localhost:3002/products/39",
   "sequence": [
     {
       "method": "PUT",
-      "url": "http://localhost:3001/products/81",
-      "url_template": "http://localhost:3001/products/{id}",
+      "url": "http://localhost:3002/products/39",
+      "url_template": "http://localhost:3002/products/{id}",
       "headers": {
         "User-Agent": "schemathesis/4.23.0",
         "Accept-Encoding": "gzip, deflate",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "hjWXd4",
+        "X-Schemathesis-TestCaseId": "z9I887",
         "Content-Type": "application/json",
-        "Content-Length": "172"
+        "Content-Length": "1487"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "48",
-          "etag": "W/\"30-yb0Trfx07Fy0aeaKJcIAWjC85YE\"",
-          "date": "Fri, 17 Jul 2026 15:20:46 GMT",
+          "content-length": "94",
+          "etag": "W/\"5e-B8K5dHL5pG9+REofEq8vL5esFjU\"",
+          "date": "Fri, 17 Jul 2026 15:32:52 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":81,\"name\":null,\"price\":0,\"stock\":11700281}"
+        "body": "{\"id\":39,\"name\":\"Teclado mec\u00e2nico\",\"price\":0,\"stock\":2565,\"description\":null,\"category\":null}"
       },
       "link": null,
       "checks": [
         {
           "name": "negative_data_rejection",
           "status": "failure",
-          "message": "API accepted schema-violating request\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 422, 428, 5xx\nInvalid component: in body - violates `type` at /properties/name (was string, became null)"
+          "message": "API accepted schema-violating request\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 422, 428, 5xx\nInvalid component: in body\n  - violates `type` at /properties/description (was string, became null)\n  - violates `type` at /properties/category (was string, became null)"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.013703499993425794,
+          "time": 0.027031699995859526,
           "mode": "negative"
         },
         "components": {
@@ -53,22 +53,36 @@
           "name": "fuzzing",
           "data": {
             "type": "FuzzingPhaseData",
-            "description": "violates `type` at /properties/name (was string, became null)",
-            "location": "/properties/name",
-            "parameter": "name",
+            "description": "- violates `type` at /properties/description (was string, became null)\n- violates `type` at /properties/category (was string, became null)",
+            "location": null,
+            "parameter": null,
             "parameter_location": "BODY",
             "mutations": [
               {
                 "path": [
-                  "name"
+                  "description"
                 ],
-                "schema_pointer": "/properties/name",
+                "schema_pointer": "/properties/description",
                 "channel": "schema",
                 "operator": "change_type",
                 "keywords": [
                   "type"
                 ],
-                "parameter": "name",
+                "parameter": "description",
+                "original_value": "string",
+                "new_value": "null"
+              },
+              {
+                "path": [
+                  "category"
+                ],
+                "schema_pointer": "/properties/category",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "category",
                 "original_value": "string",
                 "new_value": "null"
               }
@@ -81,8 +95,8 @@
             "parameter_name": "id",
             "resource_name": "Product",
             "resource_field": "id",
-            "source_operation": "POST /products",
-            "source_status": 201
+            "source_operation": "GET /products",
+            "source_status": 200
           }
         ],
         "pool_misses": [],
@@ -93,7 +107,7 @@
       },
       "path": "/products/{id}",
       "path_parameters": {
-        "id": 81
+        "id": 39
       },
       "query": {},
       "case_headers": {},
@@ -101,15 +115,63 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "name": null,
-          "l\udb25\udd49g": {
-            "": {
-              "6\u00d6\ud88f\udddf": -672,
-              "\ud9f6\udd31\u00cd\u00a9\udb8f\uddfc": true,
-              "\u0016\u00a4-\u00d0\u00bf\t\u00ce>f": []
+          "category": null,
+          "description": null,
+          "\u00de[F": {},
+          "\udacf\ude27\u0094\u00a9": {
+            "\ud9ba\udda6\u00d8\u009e\u008b\udb11\udd89a5\u00e5T\udbaa\udf17\u0005": [],
+            "#g": [
+              {
+                "\ud84c\udd24\u00e0E`F\u00ae": null,
+                "\u0095c<": false,
+                "": -7.412436713059505e+271
+              }
+            ],
+            "\u0627\u0644\u0643\u0644 \u0641\u064a \u0627\u0644\u0645\u062c\u0645\u0648 \u0639\u0629": {
+              "\ud98e\udc40\ud859\ude95\u00f3": 8134,
+              "": {
+                "\ud927\udd4d": true
+              },
+              "t": [
+                "\u00ed\u00cc}\ud950\udf2d"
+              ]
             }
           },
-          "price": 0.0
+          "\u009d\ud8a0\udf0f\u00d3\n\u00ddi\u008b": [
+            {
+              "\u00f9B/K\uda9c\udf0e\ud976\uddfe\uda48\udd93\u00f3\uda2f\udd25\r\udb09\udd19\u00f0\u007f": [
+                null,
+                null,
+                "\ua3aa"
+              ]
+            },
+            {},
+            [
+              {},
+              "8\u0004\u008f"
+            ]
+          ],
+          "\u00dd\u00ea@5\udacd\udf75\u00c6\u00c0\u00d9\u00b1\u00fa\udb5b\ude5e": [
+            []
+          ],
+          "V\uda7c\udf93": {
+            "$\ud8de\udd5aY,w\u00c6\u00f3\u00fd\uda10\udcd0OX\ud8e8\udfc5": null,
+            "t\u0097\u0092\u00b0\u0080\ud840\uddc9NX\u00e4-\u00b9Q\u00a3\u00f5\u00faa\uda94\udfea\u00a6": "",
+            "<": false
+          },
+          "": {
+            "IRI_reference": {
+              "\u008e\u00ff\t\u00b4": true,
+              "": 185,
+              "\u0018\u00bf\u00bd9k": "\u00f3\u00a9\u00a4u\u007f9\u00c4Y\u0088b\u0011\u00f2\u00a7\u0010\u00f8"
+            },
+            "\u001d\ud951\uddf9\u007f5\u0097\u00d7\u000f\n#": {
+              "8\u00f4\u00c0\u00a5AD": 1.1125369292536007e-308,
+              "+\u00adS\u00d5\u000b\ud96a\uded4\ud9d8\udd1a\uc773s\ud99e\udeff": null,
+              "\u0094\u00d4\ud80b\udff53\udab4\udc9f\u00cb\u0090\u00c6\u0083\u0085\u00e7\u00cf\udadb\udf01i\u0098\u009b\ud998\udf9a\u0081\u6641\uda6e\udc92\u00c6\u00c8\udbb1\udcdc\u007f\u0337": ""
+            },
+            "\ud82f\udf94\u00d8\u008f\ud809\udfa9": []
+          }
         }
       },
       "media_type": "application/json",

@@ -29,6 +29,16 @@ export class OrdersService {
     return order;
   }
 
+  // v2 (mudança COMPATÍVEL): criação de vários pedidos em uma chamada.
+  createBulk(dtos: CreateOrderDto[]): Order[] {
+    return dtos.map((dto) => this.create(dto));
+  }
+
+  // v2 (mudança COMPATÍVEL): consulta usada por GET /products/:id/orders.
+  findByProduct(productId: number): Order[] {
+    return this.orders.filter((o) => o.productId === productId);
+  }
+
   update(id: number, dto: UpdateOrderDto): Order {
     const order = this.findOne(id);
     // Copia apenas chaves definidas: Object.assign puro copiaria chaves

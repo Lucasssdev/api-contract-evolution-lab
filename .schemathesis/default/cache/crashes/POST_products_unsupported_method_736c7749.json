@@ -3,21 +3,21 @@
   "method": "TRACE",
   "path_template": "/products",
   "fingerprint": "736c7749",
-  "case_id": "R2mdpR",
-  "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"name\": \"Teclado mec\\u00e2nico\", \"price\": 199.9, \"stock\": 25}' http://localhost:3001/products",
+  "case_id": "PkUWmN",
+  "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"name\": \"Teclado mec\\u00e2nico\", \"price\": 199.9, \"stock\": 25, \"description\": \"Teclado com switches azuis\", \"category\": \"perifericos\"}' http://localhost:3002/products",
   "sequence": [
     {
       "method": "TRACE",
-      "url": "http://localhost:3001/products",
-      "url_template": "http://localhost:3001/products",
+      "url": "http://localhost:3002/products",
+      "url_template": "http://localhost:3002/products",
       "headers": {
         "User-Agent": "schemathesis/4.23.0",
         "Accept-Encoding": "gzip, deflate",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "R2mdpR",
+        "X-Schemathesis-TestCaseId": "PkUWmN",
         "Content-Type": "application/json",
-        "Content-Length": "62"
+        "Content-Length": "134"
       },
       "response": {
         "status_code": 404,
@@ -26,7 +26,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "73",
           "etag": "W/\"49-/KYcUfd1Y0g0rTuwMGdYfZjYcu4\"",
-          "date": "Fri, 17 Jul 2026 15:24:23 GMT",
+          "date": "Fri, 17 Jul 2026 15:34:17 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 3.7999998312443495e-06,
+          "time": 4.199988325126469e-06,
           "mode": "negative"
         },
         "components": {
@@ -76,7 +76,9 @@
         "value": {
           "name": "Teclado mec\u00e2nico",
           "price": 199.9,
-          "stock": 25
+          "stock": 25,
+          "description": "Teclado com switches azuis",
+          "category": "perifericos"
         }
       },
       "media_type": "application/json",

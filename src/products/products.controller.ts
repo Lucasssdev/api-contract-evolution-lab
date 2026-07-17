@@ -8,23 +8,49 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
-import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiOperation,
+  ApiParam,
+  ApiQuery,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { ProductsService } from './products.service';
 import { Product } from './entities/product.entity';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { OrdersService } from '../orders/orders.service';
+import { Order } from '../orders/entities/order.entity';
 
 @ApiTags('products')
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(
+    private readonly productsService: ProductsService,
+    private readonly ordersService: OrdersService,
+  ) {}
 
   @Get()
   @ApiOperation({ summary: 'Lista todos os produtos' })
+  // v2 (mudança COMPATÍVEL): parâmetro de consulta opcional.
+  @ApiQuery({ name: 'category', required: false, type: 'string' })
   @ApiResponse({ status: 200, type: Product, isArray: true })
-  findAll(): Product[] {
-    return this.productsService.findAll();
+  findAll(@Query('category') category?: string): Product[] {
+    return this.productsService.findAll(category);
+  }
+
+  // v2 (mudança COMPATÍVEL): novo endpoint — só adiciona superfície ao contrato.
+  @Get(':id/orders')
+  @ApiParam({ name: 'id', schema: { type: 'integer', format: 'int32' } })
+  @ApiOperation({ summary: 'Lista os pedidos de um produto' })
+  @ApiResponse({ status: 200, type: Order, isArray: true })
+  @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
+  @ApiResponse({ status: 404, description: 'Produto não encontrado' })
+  findOrders(@Param('id', ParseIntPipe) id: number): Order[] {
+    this.productsService.findOne(id);
+    return this.ordersService.findByProduct(id);
   }
 
   @Get(':id')

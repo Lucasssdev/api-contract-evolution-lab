@@ -1,0 +1,87 @@
+{
+  "operation": "POST /orders/bulk",
+  "method": "TRACE",
+  "path_template": "/orders/bulk",
+  "fingerprint": "5f072ef6",
+  "case_id": "zuShZj",
+  "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '[{\"productId\": 1, \"quantity\": 2}]' http://localhost:3002/orders/bulk",
+  "sequence": [
+    {
+      "method": "TRACE",
+      "url": "http://localhost:3002/orders/bulk",
+      "url_template": "http://localhost:3002/orders/bulk",
+      "headers": {
+        "User-Agent": "schemathesis/4.23.0",
+        "Accept-Encoding": "gzip, deflate",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "zuShZj",
+        "Content-Type": "application/json",
+        "Content-Length": "33"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "76",
+          "etag": "W/\"4c-3MEIBWpGHRqE/UynuBl/xkeye9Y\"",
+          "date": "Fri, 17 Jul 2026 15:34:17 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"message\":\"Cannot TRACE /orders/bulk\",\"error\":\"Not Found\",\"statusCode\":404}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "unsupported_method",
+          "status": "failure",
+          "message": "Unsupported methods\n\nUnsupported method TRACE returned 404, expected 405 Method Not Allowed\n\nReturn 405 for methods not listed in the OpenAPI spec"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 3.9000005926936865e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: TRACE",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders/bulk",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": [
+          {
+            "productId": 1,
+            "quantity": 2
+          }
+        ]
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}
