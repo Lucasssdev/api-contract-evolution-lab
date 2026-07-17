@@ -22,7 +22,7 @@ import { Product } from './entities/product.entity';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { OrdersService } from '../orders/orders.service';
-import { Order } from '../orders/entities/order.entity';
+import { OrderListEnvelope } from '../orders/entities/order-envelope';
 
 @ApiTags('products')
 @Controller('products')
@@ -45,12 +45,13 @@ export class ProductsController {
   @Get(':id/orders')
   @ApiParam({ name: 'id', schema: { type: 'integer', format: 'int32' } })
   @ApiOperation({ summary: 'Lista os pedidos de um produto' })
-  @ApiResponse({ status: 200, type: Order, isArray: true })
+  // v5 (mudança INCOMPATÍVEL): resposta de Order envelopada em { data }.
+  @ApiResponse({ status: 200, type: OrderListEnvelope })
   @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @ApiResponse({ status: 404, description: 'Produto não encontrado' })
-  findOrders(@Param('id', ParseIntPipe) id: number): Order[] {
+  findOrders(@Param('id', ParseIntPipe) id: number): OrderListEnvelope {
     this.productsService.findOne(id);
-    return this.ordersService.findByProduct(id);
+    return { data: this.ordersService.findByProduct(id) };
   }
 
   @Get(':id')

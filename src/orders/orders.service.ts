@@ -52,9 +52,4 @@ export class OrdersService {
     );
     return order;
   }
-
-  remove(id: number): void {
-    this.findOne(id);
-    this.orders = this.orders.filter((o) => o.id !== id);
-  }
 }
