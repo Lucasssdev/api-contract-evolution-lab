@@ -28,8 +28,9 @@ export class CreateProductDto {
   @IsString()
   description?: string;
 
-  @ApiPropertyOptional({ example: 'perifericos' })
-  @ValidateIf((_, value) => value !== undefined)
+  // v4 (mudança INCOMPATÍVEL): category passa a ser OBRIGATÓRIO no POST.
+  // Era opcional desde a v2; clientes que não o enviam passam a receber 400.
+  @ApiProperty({ example: 'perifericos' })
   @IsString()
-  category?: string;
+  category: string;
 }

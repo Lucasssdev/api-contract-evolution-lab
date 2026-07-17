@@ -5,9 +5,10 @@ import { UpdateOrderDto } from './dto/update-order.dto';
 
 @Injectable()
 export class OrdersService {
+  // v4 (mudança INCOMPATÍVEL): pedidos não carregam mais o campo status.
   private orders: Order[] = [
-    { id: 1, productId: 1, quantity: 2, status: 'pending' },
-    { id: 2, productId: 3, quantity: 1, status: 'shipped' },
+    { id: 1, productId: 1, quantity: 2 },
+    { id: 2, productId: 3, quantity: 1 },
   ];
   private nextId = 3;
 
@@ -24,7 +25,7 @@ export class OrdersService {
   }
 
   create(dto: CreateOrderDto): Order {
-    const order: Order = { id: this.nextId++, ...dto, status: 'pending' };
+    const order: Order = { id: this.nextId++, ...dto };
     this.orders.push(order);
     return order;
   }
