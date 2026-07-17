@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/orders",
   "fingerprint": "005502fb",
-  "case_id": "Kxi3dT",
+  "case_id": "PWxbro",
   "code_sample": "curl -X TRACE http://localhost:3001/orders",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "Kxi3dT",
+        "X-Schemathesis-TestCaseId": "PWxbro",
         "Content-Length": "0"
       },
       "response": {
@@ -25,7 +25,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "71",
           "etag": "W/\"47-kJA6HIs2dqdydD4MFHPeLiZ1RQ4\"",
-          "date": "Fri, 17 Jul 2026 15:20:38 GMT",
+          "date": "Fri, 17 Jul 2026 15:24:23 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -41,7 +41,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 3.200009814463556e-06,
+          "time": 2.4000037228688598e-06,
           "mode": "negative"
         },
         "components": {},

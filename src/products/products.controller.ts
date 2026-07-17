@@ -28,7 +28,7 @@ export class ProductsController {
   }
 
   @Get(':id')
-  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiParam({ name: 'id', schema: { type: 'integer', format: 'int32' } })
   @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @ApiOperation({ summary: 'Busca um produto pelo id' })
   @ApiResponse({ status: 200, type: Product })
@@ -46,7 +46,7 @@ export class ProductsController {
   }
 
   @Put(':id')
-  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiParam({ name: 'id', schema: { type: 'integer', format: 'int32' } })
   @ApiOperation({ summary: 'Atualiza um produto' })
   @ApiResponse({ status: 200, type: Product })
   @ApiResponse({ status: 400, description: 'Corpo da requisição inválido' })
@@ -59,7 +59,7 @@ export class ProductsController {
   }
 
   @Delete(':id')
-  @ApiParam({ name: 'id', schema: { type: 'integer' } })
+  @ApiParam({ name: 'id', schema: { type: 'integer', format: 'int32' } })
   @ApiResponse({ status: 400, description: 'Parâmetro id inválido' })
   @HttpCode(204)
   @ApiOperation({ summary: 'Remove um produto' })

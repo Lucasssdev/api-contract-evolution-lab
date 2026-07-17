@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/products/{id}",
   "fingerprint": "d56998f4",
-  "case_id": "HVELSW",
+  "case_id": "fFLd8J",
   "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"name\": \"Teclado mec\\u00e2nico\", \"price\": 199.9, \"stock\": 25}' http://localhost:3001/products/1",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "HVELSW",
+        "X-Schemathesis-TestCaseId": "fFLd8J",
         "Content-Type": "application/json",
         "Content-Length": "62"
       },
@@ -26,7 +26,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "75",
           "etag": "W/\"4b-D3WiqvoK9kpFUcbn01luUaTFKyc\"",
-          "date": "Fri, 17 Jul 2026 15:20:39 GMT",
+          "date": "Fri, 17 Jul 2026 15:24:23 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 8.300004992634058e-06,
+          "time": 7.90000194683671e-06,
           "mode": "negative"
         },
         "components": {
