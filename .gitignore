@@ -1,0 +1,15 @@
+# Dependências e build
+node_modules/
+dist/
+coverage/
+
+# Artefatos do experimento — NÃO versionados de propósito:
+# como cada versão da API é uma branch, artefatos não rastreados
+# persistem entre os checkouts e se acumulam num único lugar.
+contracts/
+reports/
+client/logs/
+
+# Ambiente
+.env
+*.log
