@@ -13,3 +13,6 @@ client/logs/
 # Ambiente
 .env
 *.log
+
+# Cache do Schemathesis (gerado em tempo de execucao)
+.schemathesis/

@@ -1,7 +1,0 @@
-{
-  "format_version": 1,
-  "schemathesis_version": "4.23.0",
-  "schema_location": "contracts/v2.json",
-  "base_url": "http://localhost:3002",
-  "created_at": "2026-07-17T15:34:16.482780+00:00"
-}
