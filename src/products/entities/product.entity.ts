@@ -8,13 +8,14 @@ export class Product {
   @ApiProperty({ example: 'Teclado mecânico', description: 'Nome do produto' })
   name: string;
 
+  // v3 (mudança INCOMPATÍVEL): campo renomeado — era `price` até a v2.
   @ApiProperty({ example: 199.9, description: 'Preço unitário do produto' })
-  price: number;
+  unitPrice: number;
 
-  @ApiProperty({ example: 25, description: 'Quantidade em estoque' })
-  stock: number;
+  // v3 (mudança INCOMPATÍVEL): tipo alterado — era number até a v2.
+  @ApiProperty({ example: '25', description: 'Quantidade em estoque' })
+  stock: string;
 
-  // v2 (mudança COMPATÍVEL): campos opcionais adicionados à resposta.
   @ApiPropertyOptional({
     example: 'Teclado com switches azuis',
     description: 'Descrição livre do produto',

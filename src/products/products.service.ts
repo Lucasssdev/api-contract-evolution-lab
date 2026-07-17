@@ -9,10 +9,12 @@ import { UpdateProductDto } from './dto/update-product.dto';
  */
 @Injectable()
 export class ProductsService {
+  // v3 (mudança INCOMPATÍVEL): seed acompanha o novo modelo —
+  // price virou unitPrice e stock agora é string.
   private products: Product[] = [
-    { id: 1, name: 'Teclado mecânico', price: 199.9, stock: 25, category: 'perifericos' },
-    { id: 2, name: 'Mouse sem fio', price: 89.5, stock: 40, category: 'perifericos' },
-    { id: 3, name: 'Monitor 24 polegadas', price: 749.0, stock: 10, category: 'monitores' },
+    { id: 1, name: 'Teclado mecânico', unitPrice: 199.9, stock: '25', category: 'perifericos' },
+    { id: 2, name: 'Mouse sem fio', unitPrice: 89.5, stock: '40', category: 'perifericos' },
+    { id: 3, name: 'Monitor 24 polegadas', unitPrice: 749.0, stock: '10', category: 'monitores' },
   ];
   private nextId = 4;
 

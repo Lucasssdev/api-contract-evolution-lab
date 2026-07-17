@@ -7,18 +7,20 @@ export class CreateProductDto {
   @IsString()
   name: string;
 
+  // v3 (mudança INCOMPATÍVEL): campo renomeado — era `price` até a v2.
+  // Clientes antigos que enviam `price` têm o campo descartado (whitelist)
+  // e falham por ausência de `unitPrice`.
   @ApiProperty({ example: 199.9, minimum: 0 })
   @IsNumber()
   @Min(0)
-  price: number;
+  unitPrice: number;
 
-  @ApiProperty({ example: 25, minimum: 0 })
-  @IsNumber()
-  @Min(0)
-  stock: number;
+  // v3 (mudança INCOMPATÍVEL): tipo alterado — era number até a v2.
+  // Clientes antigos que enviam stock numérico recebem 400.
+  @ApiProperty({ example: '25' })
+  @IsString()
+  stock: string;
 
-  // v2 (mudança COMPATÍVEL): campos opcionais no corpo da requisição —
-  // clientes antigos que não os enviam continuam funcionando.
   // ValidateIf em vez de IsOptional: campo ausente é permitido, mas null
   // explícito é rejeitado (null violaria o tipo declarado no contrato).
   @ApiPropertyOptional({ example: 'Teclado com switches azuis' })
