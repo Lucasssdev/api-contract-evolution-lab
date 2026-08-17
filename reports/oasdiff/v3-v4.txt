@@ -1,0 +1,34 @@
+8 changes: 7 error, 1 warning, 0 info
+error	[response-required-property-removed] at contracts/v4.json
+	in API GET /orders
+		removed the required property `items/status` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v4.json
+	in API POST /orders
+		removed the required property `status` from the response with the `201` status
+
+error	[response-required-property-removed] at contracts/v4.json
+	in API POST /orders/bulk
+		removed the required property `items/status` from the response with the `201` status
+
+error	[response-required-property-removed] at contracts/v4.json
+	in API GET /orders/{id}
+		removed the required property `status` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v4.json
+	in API PUT /orders/{id}
+		removed the required property `status` from the response with the `200` status
+
+error	[request-property-became-required] at contracts/v4.json
+	in API POST /products
+		the request property `category` became required
+
+error	[response-required-property-removed] at contracts/v4.json
+	in API GET /products/{id}/orders
+		removed the required property `items/status` from the response with the `200` status
+
+warning	[request-property-removed] at contracts/v4.json
+	in API PUT /orders/{id}
+		removed the request property `status`
+
+

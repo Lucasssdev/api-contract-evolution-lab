@@ -1,98 +1,194 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# API Contract Evolution Lab
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Experimento de TCC sobre mudanças contratuais e *breaking changes* em APIs REST. Cinco versões de uma API NestJS foram avaliadas com comparação de contratos OpenAPI, testes baseados em especificação e um cliente legado congelado na v1.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Onde começar
 
-## Description
+- [RESULTS.md](RESULTS.md): interpretação dos resultados e conclusão do experimento.
+- [reports/consolidacao.md](reports/consolidacao.md): tabelas consolidadas geradas a partir dos dados brutos.
+- A seção [Como ler os resultados gerados](#como-ler-os-resultados-gerados) explica cada arquivo produzido.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Versões avaliadas
 
-## Project setup
+| Branch | Versão | Mudanças principais |
+|---|---:|---|
+| `v1-baseline` | v1 | Linha de base |
+| `v2-compat` | v2 | Campos, parâmetro e endpoints opcionais |
+| `v3-breaking-types` | v3 | `price` → `unitPrice`; `stock` muda de tipo |
+| `v4-breaking-params` | v4 | `category` obrigatório; `status` removido |
+| `v5-breaking-structure` | v5 | Envelope `{ data }`; operação DELETE removida |
+| `main` | v5 | Versão final, documentação e resultados oficiais |
+
+## Como ler os resultados gerados
+
+Tudo o que foi produzido na execução original está versionado no repositório. As evidências estão separadas de acordo com a etapa do experimento.
+
+### 1. Contratos OpenAPI — `contracts/`
+
+Cada arquivo contém o contrato publicado por uma versão da API: endpoints, parâmetros, corpos de requisição e schemas de resposta.
+
+| Arquivo | Conteúdo |
+|---|---|
+| [contracts/v1.json](contracts/v1.json) | Contrato da linha de base esperada pelo cliente original |
+| [contracts/v2.json](contracts/v2.json) | Campos e parâmetro opcionais e dois endpoints novos |
+| [contracts/v3.json](contracts/v3.json) | `price` passa a `unitPrice` e `stock` passa de número para texto |
+| [contracts/v4.json](contracts/v4.json) | `category` passa a obrigatório e `status` é removido das respostas |
+| [contracts/v5.json](contracts/v5.json) | Respostas de pedido recebem `{ data }` e `DELETE /orders/:id` é removido |
+
+Esses contratos são as entradas usadas pelo oasdiff e pelo Schemathesis.
+
+### 2. Comparações do oasdiff — `reports/oasdiff/`
+
+Para cada transição existem dois arquivos:
+
+- `vN-vM.txt`: saída de `oasdiff breaking`, contendo apenas incompatibilidades;
+- `vN-vM-changelog.txt`: saída de `oasdiff changelog`, contendo todas as diferenças, inclusive as compatíveis.
+
+| Transição | Breaking changes | Changelog | Resultado principal |
+|---|---|---|---|
+| v1 → v2 | [v1-v2.txt](reports/oasdiff/v1-v2.txt) | [v1-v2-changelog.txt](reports/oasdiff/v1-v2-changelog.txt) | Nenhuma quebra; somente adições compatíveis |
+| v2 → v3 | [v2-v3.txt](reports/oasdiff/v2-v3.txt) | [v2-v3-changelog.txt](reports/oasdiff/v2-v3-changelog.txt) | 11 erros e 2 avisos ligados a nome e tipo |
+| v3 → v4 | [v3-v4.txt](reports/oasdiff/v3-v4.txt) | [v3-v4-changelog.txt](reports/oasdiff/v3-v4-changelog.txt) | 7 erros e 1 aviso ligados a obrigatoriedade e remoção |
+| v4 → v5 | [v4-v5.txt](reports/oasdiff/v4-v5.txt) | [v4-v5-changelog.txt](reports/oasdiff/v4-v5-changelog.txt) | 13 erros ligados ao envelope e à operação removida |
+| v1 → v5 | [v1-v5.txt](reports/oasdiff/v1-v5.txt) | [v1-v5-changelog.txt](reports/oasdiff/v1-v5-changelog.txt) | Efeito acumulado entre os extremos do experimento |
+
+Nos arquivos de *breaking changes*, cada linha iniciada por `error` representa uma incompatibilidade detectada antes da execução da nova versão.
+
+### 3. Relatórios do Schemathesis — `reports/schemathesis/`
+
+Cada arquivo registra o teste da implementação contra o contrato da própria versão.
+
+| Arquivo | Conteúdo |
+|---|---|
+| [reports/schemathesis/v1.txt](reports/schemathesis/v1.txt) | Implementação v1 testada contra o contrato v1 |
+| [reports/schemathesis/v2.txt](reports/schemathesis/v2.txt) | Implementação v2 testada contra o contrato v2 |
+| [reports/schemathesis/v3.txt](reports/schemathesis/v3.txt) | Implementação v3 testada contra o contrato v3 |
+| [reports/schemathesis/v4.txt](reports/schemathesis/v4.txt) | Implementação v4 testada contra o contrato v4 |
+| [reports/schemathesis/v5.txt](reports/schemathesis/v5.txt) | Implementação v5 testada contra o contrato v5 |
+
+O Schemathesis mede conformidade dentro de uma versão; ele não compara versões. Os relatórios registram um ruído sistemático em **Unsupported methods**: o método `TRACE`, não declarado, recebeu `404` em vez de `405`. Como isso ocorreu de forma constante, foi separado das falhas relacionadas às mudanças planejadas.
+
+### 4. Logs do cliente experimental — `client/logs/`
+
+O cliente foi construído para a v1 e nunca foi atualizado. Cada log contém os mesmos dez casos executados contra uma versão.
+
+| Arquivo | Resultado resumido |
+|---|---|
+| [client/logs/v1.json](client/logs/v1.json) | Linha de base: 10/10 casos aprovados |
+| [client/logs/v2.json](client/logs/v2.json) | Mudanças compatíveis: 10/10 casos aprovados |
+| [client/logs/v3.json](client/logs/v3.json) | Primeiras incompatibilidades: 5/10 casos aprovados |
+| [client/logs/v4.json](client/logs/v4.json) | Ampliação das incompatibilidades: 1/10 caso aprovado |
+| [client/logs/v5.json](client/logs/v5.json) | Ruptura acumulada: 0/10 casos aprovados |
+
+Campos importantes de cada log:
+
+| Campo | Significado |
+|---|---|
+| `passed` | quantidade de casos que mantiveram status e estrutura compatíveis com a v1 |
+| `receivedStatus` | código HTTP recebido; `null` indica falha no setup anterior |
+| `failures` | diferenças de status, campos ausentes, tipos alterados ou erros de setup |
+
+Interpretação:
+
+- `passed: false` com status `4xx`: falha explícita;
+- `passed: false` com status `2xx`: falha silenciosa, pois a resposta aparenta sucesso;
+- `receivedStatus: null`: falha em cascata.
+
+### 5. Consolidação — `reports/consolidacao.md`
+
+[reports/consolidacao.md](reports/consolidacao.md) é gerado por `scripts/consolidate.py` e cruza:
+
+- contagens e categorias do oasdiff;
+- resultado dos dez casos do cliente;
+- falhas não sistemáticas do Schemathesis.
+
+Use a consolidação para conferir números e matrizes. Use [RESULTS.md](RESULTS.md) para entender a discussão, as consequências práticas e a conclusão.
+
+## Ordem recomendada de leitura
+
+1. **v1:** confira o contrato inicial, o relatório do Schemathesis e o cliente com 10/10.
+2. **v2:** leia `v1-v2.txt`, o contrato v2 e o log v2; as mudanças compatíveis mantêm 10/10.
+3. **v3:** relacione `v2-v3.txt` ao log v3; nome e tipo incompatíveis reduzem o cliente para 5/10.
+4. **v4:** relacione `v3-v4.txt` ao log v4; obrigatoriedade e remoção reduzem o cliente para 1/10.
+5. **v5:** relacione `v4-v5.txt` ao log v5; envelope e operação removida reduzem o cliente para 0/10.
+6. Leia [reports/consolidacao.md](reports/consolidacao.md) e depois [RESULTS.md](RESULTS.md).
+
+## Executar a API
+
+Requisito: Node.js 20 ou superior.
 
 ```bash
-$ npm install
+npm ci
+git switch v5-breaking-structure
+npm run start:dev
 ```
 
-## Compile and run the project
+Na v5:
+
+- API: `http://localhost:3005`
+- Swagger UI: `http://localhost:3005/api`
+
+Cada branch usa uma porta correspondente: v1 em `3001`, v2 em `3002` e assim por diante.
+
+## Reproduzir sem alterar os resultados oficiais
+
+Requisitos adicionais:
+
+- Git Bash no Windows;
+- [oasdiff 1.23.0](https://github.com/Tufin/oasdiff/releases/tag/v1.23.0) no `PATH` ou em `OASDIFF_BIN`;
+- Schemathesis 4.23.0:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+python -m pip install "schemathesis==4.23.0"
 ```
 
-## Run tests
+Execute as versões em ordem:
 
 ```bash
-# unit tests
-$ npm run test
+git switch v1-baseline
+bash scripts/measure.sh v1 3001
 
-# e2e tests
-$ npm run test:e2e
+git switch v2-compat
+bash scripts/measure.sh v2 3002 v1
 
-# test coverage
-$ npm run test:cov
+git switch v3-breaking-types
+bash scripts/measure.sh v3 3003 v2
+
+git switch v4-breaking-params
+bash scripts/measure.sh v4 3004 v3
+
+git switch v5-breaking-structure
+bash scripts/measure.sh v5 3005 v4
+python scripts/consolidate.py
 ```
 
-## Deployment
+A reprodução é gravada em `.local-results/`, ignorado pelo Git. Os resultados oficiais em `contracts/`, `reports/` e `client/logs/` não são sobrescritos.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Para usar outro destino:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+EXPERIMENT_OUTPUT_DIR="/c/caminho/minha-execucao" \
+bash scripts/measure.sh v2 3002 v1
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Verificação do projeto
 
-## Resources
+```bash
+npm run check
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+Esse comando executa lint, verificação de formatação, teste e2e e build. A API usa armazenamento em memória e não depende de banco de dados.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Estrutura
 
-## Support
+```text
+client/             cliente experimental e logs oficiais
+contracts/          contratos OpenAPI oficiais de v1 a v5
+reports/            relatórios oficiais e consolidação
+RESULTS.md          análise e conclusão do experimento
+scripts/            medição e consolidação
+src/                implementação da API
+test/               teste de integração
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Projeto acadêmico de Lucas Lemos Farah. Licenciado sob a [licença MIT](LICENSE).

@@ -1,0 +1,78 @@
+19 changes: 13 error, 0 warning, 6 info
+error	[response-body-type-changed] at contracts/v5.json
+	in API GET /orders
+		the response's body `type` changed from `array<object>` to `object` for status `200`
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API POST /orders
+		removed the required property `id` from the response with the `201` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API POST /orders
+		removed the required property `productId` from the response with the `201` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API POST /orders
+		removed the required property `quantity` from the response with the `201` status
+
+error	[response-body-type-changed] at contracts/v5.json
+	in API POST /orders/bulk
+		the response's body `type` changed from `array<object>` to `object` for status `201`
+
+error	[api-removed-without-deprecation] at contracts/v4.json
+	in API DELETE /orders/{id}
+		api removed without deprecation
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API GET /orders/{id}
+		removed the required property `id` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API GET /orders/{id}
+		removed the required property `productId` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API GET /orders/{id}
+		removed the required property `quantity` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API PUT /orders/{id}
+		removed the required property `id` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API PUT /orders/{id}
+		removed the required property `productId` from the response with the `200` status
+
+error	[response-required-property-removed] at contracts/v5.json
+	in API PUT /orders/{id}
+		removed the required property `quantity` from the response with the `200` status
+
+error	[response-body-type-changed] at contracts/v5.json
+	in API GET /products/{id}/orders
+		the response's body `type` changed from `array<object>` to `object` for status `200`
+
+info	[response-required-property-added] at contracts/v5.json
+	in API GET /orders
+		added the required property `data` to the response with the `200` status
+
+info	[response-required-property-added] at contracts/v5.json
+	in API POST /orders
+		added the required property `data` to the response with the `201` status
+
+info	[response-required-property-added] at contracts/v5.json
+	in API POST /orders/bulk
+		added the required property `data` to the response with the `201` status
+
+info	[response-required-property-added] at contracts/v5.json
+	in API GET /orders/{id}
+		added the required property `data` to the response with the `200` status
+
+info	[response-required-property-added] at contracts/v5.json
+	in API PUT /orders/{id}
+		added the required property `data` to the response with the `200` status
+
+info	[response-required-property-added] at contracts/v5.json
+	in API GET /products/{id}/orders
+		added the required property `data` to the response with the `200` status
+
+

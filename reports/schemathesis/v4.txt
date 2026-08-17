@@ -1,0 +1,182 @@
+Schemathesis v4.23.0
+━━━━━━━━━━━━━━━━━━━━
+
+
+ ✅  Loaded specification from contracts/v4.json (in 0.68s)                    
+
+     Base URL:         http://localhost:3004                                   
+     Specification:    Open API 3.0.0                                          
+     Operations:       12 selected / 12 total                                  
+
+
+ ✅  API capabilities:                                                         
+
+     Supports NULL byte in headers:                            ✘               
+     Accepts backslash and control characters in URL paths:    ✓               
+
+ ✅  Examples (in 0.39s)                                                       
+                                                                               
+     ✅  5 passed  ⏭   7 skipped                                               
+
+ ❌  Coverage (in 0.56s)                                                       
+                                                                               
+     ✅  6 passed  ❌  6 failed                                                
+
+ ✅  Fuzzing (in 19.77s)                                                       
+                                                                               
+     ✅ 12 passed                                                              
+
+ ✅  Stateful (in 15.32s)                                                      
+
+     Scenarios:    198                                                         
+     API Links:    36 covered / 53 selected / 53 total (53 inferred)           
+
+     ✅ 198 passed                                                             
+
+=================================== FAILURES ===================================
+________________________________ TRACE /orders _________________________________
+1. Test Case ID: MvXFjy
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /orders","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:3004/orders
+    
+    st replay MvXFjy
+
+______________________________ TRACE /orders/bulk ______________________________
+1. Test Case ID: KJhk7N
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /orders/bulk","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Content-Type: application/json' -d '[{"productId": 1, "quantity": 2}]' http://localhost:3004/orders/bulk
+    
+    st replay KJhk7N
+
+______________________________ TRACE /orders/{id} ______________________________
+1. Test Case ID: qMsM8N
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /orders/4","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 2}' http://localhost:3004/orders/4
+    
+    st replay qMsM8N
+
+_______________________________ TRACE /products ________________________________
+1. Test Case ID: Ctj70A
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /products","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Content-Type: application/json' -d '{"name": "Teclado mec\u00e2nico", "unitPrice": 199.9, "stock": "25", "description": "Teclado com switches azuis", "category": "perifericos"}' http://localhost:3004/products
+    
+    st replay Ctj70A
+
+_____________________________ TRACE /products/{id} _____________________________
+1. Test Case ID: AOJV8B
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /products/2147483646","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Content-Type: application/json' -d '{"name": "Teclado mec\u00e2nico", "unitPrice": 199.9, "stock": "25", "description": "Teclado com switches azuis", "category": "perifericos"}' http://localhost:3004/products/2147483646
+    
+    st replay AOJV8B
+
+_________________________ TRACE /products/{id}/orders __________________________
+1. Test Case ID: b9eGTd
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `{"message":"Cannot TRACE /products/2/orders","error":"Not Found","statusCode":404}`
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:3004/products/2/orders
+    
+    st replay b9eGTd
+
+=================================== WARNINGS ===================================
+
+Schema validation mismatch: 1 operation mostly rejected generated data due to validation errors, indicating schema constraints don't match API validation
+
+  - GET /products/{id}
+
+💡 Check your schema constraints - API validation may be stricter than documented
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 12/12
+  Tested: 12
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ✅ Fuzzing
+  ✅ Stateful
+
+Failures:
+  ❌ Unsupported methods: 6
+
+Warnings:
+  ⚠️ Schema validation mismatch: 1 operation mostly rejected generated data
+
+Test cases:
+  1782 generated, 6 found 6 unique failures
+
+Seed: 42
+
+======================= 6 failures, 1 warning in 36.16s ========================

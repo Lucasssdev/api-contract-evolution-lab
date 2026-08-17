@@ -1,0 +1,610 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/products": {
+      "get": {
+        "operationId": "ProductsController_findAll",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Lista todos os produtos",
+        "tags": [
+          "products"
+        ]
+      },
+      "post": {
+        "operationId": "ProductsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo da requisição inválido"
+          }
+        },
+        "summary": "Cria um produto",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/products/{id}/orders": {
+      "get": {
+        "operationId": "ProductsController_findOrders",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetro id inválido"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          }
+        },
+        "summary": "Lista os pedidos de um produto",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "operationId": "ProductsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetro id inválido"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          }
+        },
+        "summary": "Busca um produto pelo id",
+        "tags": [
+          "products"
+        ]
+      },
+      "put": {
+        "operationId": "ProductsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo da requisição inválido"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          }
+        },
+        "summary": "Atualiza um produto",
+        "tags": [
+          "products"
+        ]
+      },
+      "delete": {
+        "operationId": "ProductsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Produto removido"
+          },
+          "400": {
+            "description": "Parâmetro id inválido"
+          },
+          "404": {
+            "description": "Produto não encontrado"
+          }
+        },
+        "summary": "Remove um produto",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/orders": {
+      "get": {
+        "operationId": "OrdersController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Lista todos os pedidos",
+        "tags": [
+          "orders"
+        ]
+      },
+      "post": {
+        "operationId": "OrdersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo da requisição inválido"
+          }
+        },
+        "summary": "Cria um pedido",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
+    "/orders/{id}": {
+      "get": {
+        "operationId": "OrdersController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetro id inválido"
+          },
+          "404": {
+            "description": "Pedido não encontrado"
+          }
+        },
+        "summary": "Busca um pedido pelo id",
+        "tags": [
+          "orders"
+        ]
+      },
+      "put": {
+        "operationId": "OrdersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo da requisição inválido"
+          },
+          "404": {
+            "description": "Pedido não encontrado"
+          }
+        },
+        "summary": "Atualiza um pedido",
+        "tags": [
+          "orders"
+        ]
+      },
+      "delete": {
+        "operationId": "OrdersController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Pedido removido"
+          },
+          "400": {
+            "description": "Parâmetro id inválido"
+          },
+          "404": {
+            "description": "Pedido não encontrado"
+          }
+        },
+        "summary": "Remove um pedido",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
+    "/orders/bulk": {
+      "post": {
+        "operationId": "OrdersController_createBulk",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CreateOrderDto"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo da requisição inválido"
+          }
+        },
+        "summary": "Cria vários pedidos em uma única chamada",
+        "tags": [
+          "orders"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "TCC API — Produtos e Pedidos",
+    "description": "API REST experimental para estudo de mudanças contratuais e breaking changes",
+    "version": "4.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1,
+            "description": "Identificador único do produto"
+          },
+          "name": {
+            "type": "string",
+            "example": "Teclado mecânico",
+            "description": "Nome do produto"
+          },
+          "unitPrice": {
+            "type": "number",
+            "example": 199.9,
+            "description": "Preço unitário do produto"
+          },
+          "stock": {
+            "type": "string",
+            "example": "25",
+            "description": "Quantidade em estoque"
+          },
+          "description": {
+            "type": "string",
+            "example": "Teclado com switches azuis",
+            "description": "Descrição livre do produto"
+          },
+          "category": {
+            "type": "string",
+            "example": "perifericos",
+            "description": "Categoria do produto"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unitPrice",
+          "stock"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1,
+            "description": "Identificador único do pedido"
+          },
+          "productId": {
+            "type": "number",
+            "example": 1,
+            "description": "Id do produto associado"
+          },
+          "quantity": {
+            "type": "number",
+            "example": 2,
+            "description": "Quantidade solicitada"
+          }
+        },
+        "required": [
+          "id",
+          "productId",
+          "quantity"
+        ]
+      },
+      "CreateProductDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Teclado mecânico"
+          },
+          "unitPrice": {
+            "type": "number",
+            "example": 199.9,
+            "minimum": 0
+          },
+          "stock": {
+            "type": "string",
+            "example": "25"
+          },
+          "description": {
+            "type": "string",
+            "example": "Teclado com switches azuis"
+          },
+          "category": {
+            "type": "string",
+            "example": "perifericos"
+          }
+        },
+        "required": [
+          "name",
+          "unitPrice",
+          "stock",
+          "category"
+        ]
+      },
+      "UpdateProductDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Teclado mecânico"
+          },
+          "unitPrice": {
+            "type": "number",
+            "example": 199.9,
+            "minimum": 0
+          },
+          "stock": {
+            "type": "string",
+            "example": "25"
+          },
+          "description": {
+            "type": "string",
+            "example": "Teclado com switches azuis"
+          },
+          "category": {
+            "type": "string",
+            "example": "perifericos"
+          }
+        }
+      },
+      "CreateOrderDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "example": 1,
+            "format": "int32",
+            "minimum": 1
+          },
+          "quantity": {
+            "type": "number",
+            "example": 2,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "UpdateOrderDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "example": 1,
+            "format": "int32",
+            "minimum": 1
+          },
+          "quantity": {
+            "type": "number",
+            "example": 2,
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

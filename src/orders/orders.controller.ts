@@ -18,10 +18,7 @@ import {
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
-import {
-  OrderEnvelope,
-  OrderListEnvelope,
-} from './entities/order-envelope';
+import { OrderEnvelope, OrderListEnvelope } from './entities/order-envelope';
 
 /**
  * v5 (mudanças INCOMPATÍVEIS):

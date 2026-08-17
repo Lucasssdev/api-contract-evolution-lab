@@ -1,16 +1,20 @@
 # -*- coding: utf-8 -*-
 """
 Consolidação do experimento: cruza as três fontes de evidência
-(oasdiff × Schemathesis × cliente experimental) e gera
-reports/consolidacao.md com as tabelas usadas na análise do TCC.
+(oasdiff × Schemathesis × cliente experimental) e gera a consolidação no
+diretório configurado por EXPERIMENT_OUTPUT_DIR (padrão: .local-results/).
 
 Uso: python scripts/consolidate.py  (a partir da raiz tcc-api/)
 """
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA_ROOT = Path(
+    os.environ.get('EXPERIMENT_OUTPUT_DIR', ROOT / '.local-results')
+).resolve()
 VERSIONS = ['v1', 'v2', 'v3', 'v4', 'v5']
 TRANSITIONS = [('v1', 'v2'), ('v2', 'v3'), ('v3', 'v4'), ('v4', 'v5')]
 
@@ -22,7 +26,7 @@ def read(path: Path) -> str:
 # ---------- fonte 1: oasdiff ----------
 
 def oasdiff_counts(name: str):
-    txt = read(ROOT / 'reports' / 'oasdiff' / f'{name}.txt')
+    txt = read(DATA_ROOT / 'reports' / 'oasdiff' / f'{name}.txt')
     if 'No breaking changes' in txt:
         return 0, 0, []
     errors = re.findall(r'^error\t\[([a-z-]+)\]', txt, re.M)
@@ -33,7 +37,7 @@ def oasdiff_counts(name: str):
 # ---------- fonte 2: Schemathesis ----------
 
 def schemathesis_failures(version: str):
-    txt = read(ROOT / 'reports' / 'schemathesis' / f'{version}.txt')
+    txt = read(DATA_ROOT / 'reports' / 'schemathesis' / f'{version}.txt')
     m = re.search(r'Failures:\n((?:\s+❌ .+\n)+)', txt)
     if not m:
         return {}
@@ -47,7 +51,7 @@ def schemathesis_failures(version: str):
 # ---------- fonte 3: cliente experimental ----------
 
 def client_log(version: str):
-    return json.loads(read(ROOT / 'client' / 'logs' / f'{version}.json'))
+    return json.loads(read(DATA_ROOT / 'client' / 'logs' / f'{version}.json'))
 
 
 def client_matrix():
@@ -198,7 +202,8 @@ def main():
         'construção, não-conformidades reais (null em opcionais, faixa de '
         'productId, status apagado por PUT parcial).')
 
-    out = ROOT / 'reports' / 'consolidacao.md'
+    out = DATA_ROOT / 'reports' / 'consolidacao.md'
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(f'Gerado: {out}')
 

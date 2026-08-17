@@ -1,0 +1,138 @@
+{
+  "version": "v5",
+  "baseUrl": "http://localhost:3005",
+  "executedAt": "2026-07-17T19:39:03.656Z",
+  "total": 10,
+  "passed": 0,
+  "failed": 10,
+  "results": [
+    {
+      "version": "v5",
+      "name": "Listar produtos",
+      "method": "GET",
+      "endpoint": "/products",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": false,
+      "failures": [
+        "Product[0]: campo ausente 'price'",
+        "Product[0]: campo 'stock' esperava tipo number, veio string"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Buscar produto por id",
+      "method": "GET",
+      "endpoint": "/products/1",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": false,
+      "failures": [
+        "Product: campo ausente 'price'",
+        "Product: campo 'stock' esperava tipo number, veio string"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Criar produto (payload v1)",
+      "method": "POST",
+      "endpoint": "/products",
+      "expectedStatus": 201,
+      "receivedStatus": 400,
+      "passed": false,
+      "failures": [
+        "status esperado 201, recebido 400 — corpo: {\"message\":[\"unitPrice must not be less than 0\",\"unitPrice must be a number conforming to the specified constraints\",\"stock must be a string\",\"category must be a string\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Atualizar produto (payload v1)",
+      "method": "PUT",
+      "endpoint": "/products/null",
+      "expectedStatus": 200,
+      "receivedStatus": null,
+      "passed": false,
+      "failures": [
+        "erro de execução: setup POST /products falhou (status 400)"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Remover produto",
+      "method": "DELETE",
+      "endpoint": "/products/null",
+      "expectedStatus": 204,
+      "receivedStatus": null,
+      "passed": false,
+      "failures": [
+        "erro de execução: setup POST /products falhou (status 400)"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Listar pedidos",
+      "method": "GET",
+      "endpoint": "/orders",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": false,
+      "failures": [
+        "Order: resposta não é um array"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Buscar pedido por id",
+      "method": "GET",
+      "endpoint": "/orders/1",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": false,
+      "failures": [
+        "Order: campo ausente 'id'",
+        "Order: campo ausente 'productId'",
+        "Order: campo ausente 'quantity'",
+        "Order: campo ausente 'status'"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Criar pedido (payload v1)",
+      "method": "POST",
+      "endpoint": "/orders",
+      "expectedStatus": 201,
+      "receivedStatus": 201,
+      "passed": false,
+      "failures": [
+        "Order: campo ausente 'id'",
+        "Order: campo ausente 'productId'",
+        "Order: campo ausente 'quantity'",
+        "Order: campo ausente 'status'"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Atualizar pedido (payload v1)",
+      "method": "PUT",
+      "endpoint": "/orders/null",
+      "expectedStatus": 200,
+      "receivedStatus": null,
+      "passed": false,
+      "failures": [
+        "erro de execução: setup POST /orders falhou (status 201)"
+      ]
+    },
+    {
+      "version": "v5",
+      "name": "Remover pedido",
+      "method": "DELETE",
+      "endpoint": "/orders/null",
+      "expectedStatus": 204,
+      "receivedStatus": null,
+      "passed": false,
+      "failures": [
+        "erro de execução: setup POST /orders falhou (status 201)"
+      ]
+    }
+  ]
+}

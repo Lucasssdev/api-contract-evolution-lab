@@ -14,6 +14,8 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? DEFAULT_PORT;
   await app.listen(port);
-  console.log(`API disponível em http://localhost:${port} (Swagger UI em /api)`);
+  console.log(
+    `API disponível em http://localhost:${port} (Swagger UI em /api)`,
+  );
 }
-bootstrap();
+void bootstrap();

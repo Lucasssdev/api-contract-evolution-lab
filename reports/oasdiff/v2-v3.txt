@@ -1,0 +1,54 @@
+13 changes: 11 error, 2 warning, 0 info
+error	[response-property-type-changed] at contracts/v3.json
+	in API GET /products
+		the `items/stock` response's property `type` changed from `number` to `string` for status `200`
+
+error	[response-required-property-removed] at contracts/v3.json
+	in API GET /products
+		removed the required property `items/price` from the response with the `200` status
+
+error	[new-required-request-property] at contracts/v3.json
+	in API POST /products
+		added the new required request property `unitPrice`
+
+error	[request-property-type-changed] at contracts/v3.json
+	in API POST /products
+		the `stock` request property `type` changed from `number` to `string`
+
+error	[response-property-type-changed] at contracts/v3.json
+	in API POST /products
+		the `stock` response's property `type` changed from `number` to `string` for status `201`
+
+error	[response-required-property-removed] at contracts/v3.json
+	in API POST /products
+		removed the required property `price` from the response with the `201` status
+
+error	[response-property-type-changed] at contracts/v3.json
+	in API GET /products/{id}
+		the `stock` response's property `type` changed from `number` to `string` for status `200`
+
+error	[response-required-property-removed] at contracts/v3.json
+	in API GET /products/{id}
+		removed the required property `price` from the response with the `200` status
+
+error	[request-property-type-changed] at contracts/v3.json
+	in API PUT /products/{id}
+		the `stock` request property `type` changed from `number` to `string`
+
+error	[response-property-type-changed] at contracts/v3.json
+	in API PUT /products/{id}
+		the `stock` response's property `type` changed from `number` to `string` for status `200`
+
+error	[response-required-property-removed] at contracts/v3.json
+	in API PUT /products/{id}
+		removed the required property `price` from the response with the `200` status
+
+warning	[request-property-removed] at contracts/v3.json
+	in API POST /products
+		removed the request property `price`
+
+warning	[request-property-removed] at contracts/v3.json
+	in API PUT /products/{id}
+		removed the request property `price`
+
+

@@ -1,0 +1,122 @@
+{
+  "version": "v3",
+  "baseUrl": "http://localhost:3003",
+  "executedAt": "2026-07-17T16:03:20.564Z",
+  "total": 10,
+  "passed": 5,
+  "failed": 5,
+  "results": [
+    {
+      "version": "v3",
+      "name": "Listar produtos",
+      "method": "GET",
+      "endpoint": "/products",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": false,
+      "failures": [
+        "Product[0]: campo ausente 'price'",
+        "Product[0]: campo 'stock' esperava tipo number, veio string"
+      ]
+    },
+    {
+      "version": "v3",
+      "name": "Buscar produto por id",
+      "method": "GET",
+      "endpoint": "/products/1",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": false,
+      "failures": [
+        "Product: campo ausente 'price'",
+        "Product: campo 'stock' esperava tipo number, veio string"
+      ]
+    },
+    {
+      "version": "v3",
+      "name": "Criar produto (payload v1)",
+      "method": "POST",
+      "endpoint": "/products",
+      "expectedStatus": 201,
+      "receivedStatus": 400,
+      "passed": false,
+      "failures": [
+        "status esperado 201, recebido 400 — corpo: {\"message\":[\"unitPrice must not be less than 0\",\"unitPrice must be a number conforming to the specified constraints\",\"stock must be a string\"],\"error\":\"Bad Request\",\"statusCode\":400}"
+      ]
+    },
+    {
+      "version": "v3",
+      "name": "Atualizar produto (payload v1)",
+      "method": "PUT",
+      "endpoint": "/products/null",
+      "expectedStatus": 200,
+      "receivedStatus": null,
+      "passed": false,
+      "failures": [
+        "erro de execução: setup POST /products falhou (status 400)"
+      ]
+    },
+    {
+      "version": "v3",
+      "name": "Remover produto",
+      "method": "DELETE",
+      "endpoint": "/products/null",
+      "expectedStatus": 204,
+      "receivedStatus": null,
+      "passed": false,
+      "failures": [
+        "erro de execução: setup POST /products falhou (status 400)"
+      ]
+    },
+    {
+      "version": "v3",
+      "name": "Listar pedidos",
+      "method": "GET",
+      "endpoint": "/orders",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "version": "v3",
+      "name": "Buscar pedido por id",
+      "method": "GET",
+      "endpoint": "/orders/1",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "version": "v3",
+      "name": "Criar pedido (payload v1)",
+      "method": "POST",
+      "endpoint": "/orders",
+      "expectedStatus": 201,
+      "receivedStatus": 201,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "version": "v3",
+      "name": "Atualizar pedido (payload v1)",
+      "method": "PUT",
+      "endpoint": "/orders/4",
+      "expectedStatus": 200,
+      "receivedStatus": 200,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "version": "v3",
+      "name": "Remover pedido",
+      "method": "DELETE",
+      "endpoint": "/orders/5",
+      "expectedStatus": 204,
+      "receivedStatus": 204,
+      "passed": true,
+      "failures": []
+    }
+  ]
+}
