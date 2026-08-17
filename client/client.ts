@@ -5,7 +5,8 @@
  * o contrato da v1.
  *
  * Uso:  BASE_URL=http://localhost:300N V_LABEL=vN npx ts-node client/client.ts
- * Saída: client/logs/<V_LABEL>.json + resumo no console.
+ * Saída: <EXPERIMENT_OUTPUT_DIR>/client/logs/<V_LABEL>.json e resumo no
+ * console. O destino padrão é .local-results/.
  *
  * Cada caso roda isolado: registra o resultado e segue para o próximo,
  * mesmo em caso de falha. Além do status HTTP, valida a ESTRUTURA da
@@ -13,10 +14,13 @@
  * quebras silenciosas em que o status continua 2xx.
  */
 import { writeFileSync, mkdirSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3001';
 const V_LABEL = process.env.V_LABEL ?? 'v1';
+const OUTPUT_ROOT = resolve(
+  process.env.EXPERIMENT_OUTPUT_DIR ?? '.local-results',
+);
 
 // ---------- validação estrutural (expectativas da v1) ----------
 
@@ -55,7 +59,11 @@ function checkShape(obj: unknown, spec: FieldSpec, label: string): string[] {
   return problems;
 }
 
-function checkArrayShape(body: unknown, spec: FieldSpec, label: string): string[] {
+function checkArrayShape(
+  body: unknown,
+  spec: FieldSpec,
+  label: string,
+): string[] {
   if (!Array.isArray(body)) return [`${label}: resposta não é um array`];
   if (body.length === 0) return [];
   return checkShape(body[0], spec, `${label}[0]`);
@@ -263,7 +271,7 @@ async function run() {
     results,
   };
 
-  const outDir = join(__dirname, 'logs');
+  const outDir = join(OUTPUT_ROOT, 'client', 'logs');
   mkdirSync(outDir, { recursive: true });
   const outFile = join(outDir, `${V_LABEL}.json`);
   writeFileSync(outFile, JSON.stringify(summary, null, 2), 'utf-8');
@@ -277,4 +285,4 @@ async function run() {
   console.log(`\n${passed}/${results.length} casos passaram. Log: ${outFile}`);
 }
 
-run();
+void run();
