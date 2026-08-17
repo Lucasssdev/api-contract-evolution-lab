@@ -2,17 +2,26 @@
 node_modules/
 dist/
 coverage/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
 
-# Artefatos do experimento — NÃO versionados de propósito:
-# como cada versão da API é uma branch, artefatos não rastreados
-# persistem entre os checkouts e se acumulam num único lugar.
-contracts/
-reports/
-client/logs/
+# Reproduções locais. Os resultados oficiais em contracts/, reports/,
+# client/logs/ e results/ são versionados.
+/.local-results/
 
 # Ambiente
 .env
+.env.*
+!.env.example
 *.log
 
 # Cache do Schemathesis (gerado em tempo de execucao)
 .schemathesis/
+.hypothesis/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
